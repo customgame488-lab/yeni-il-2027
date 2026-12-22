@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040b18" />
+  <title>2027 Yeni İl Dilək &amp; Sürpriz Kapsulu ✨</title>
+  <meta name="description" content="2027 enerjini kəşf et, Yeni İl arzunu yaz və sürpriz hazırlayana kiçik hədiyyə ipucları göndər!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Snowfall & Confetti Canvases -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Twinkling Fairy Lights -->
+  <div class="fairy-lights" aria-hidden="true">
+    <svg class="wire-svg" viewBox="0 0 1200 44" preserveAspectRatio="none">
+      <path d="M0,10 Q75,34 150,14 T300,14 T450,14 T600,14 T750,14 T900,14 T1050,14 T1200,10" fill="none" stroke="rgba(255,215,0,0.28)" stroke-width="2" />
+    </svg>
+    <div class="bulbs-row" id="bulbs-row"></div>
+  </div>
+
+  <!-- Top Controls -->
+  <header class="top-bar">
+    <div class="brand-pill">
+      <span class="brand-star">✦</span>
+      <span>2027 Kapsul</span>
+    </div>
+    <button type="button" id="sound-toggle" class="icon-btn" aria-label="Səsi aç və ya bağla" aria-pressed="false" title="Yeni İl səs effektləri">
+      <span id="sound-icon">🔇</span>
+      <span class="sound-label" id="sound-label">Səs: Bağlı</span>
+    </button>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="app-shell">
+    <!-- STEP 1: LANDING -->
+    <section id="step-landing" class="screen active" aria-labelledby="landing-title">
+      <div class="glass-card hero-card">
+        <div class="badge-row">
+          <span class="festive-badge">🎁 Yeni İl Sürpriz Oyunu</span>
+        </div>
+
+        <!-- Interactive Snow Globe -->
+        <button type="button" class="snow-globe-btn" id="snow-globe" aria-label="Qar kürəsini silkələ">
+          <div class="globe-glow"></div>
+          <div class="globe-sphere">
+            <div class="globe-stars" id="globe-sparkles"></div>
+            <div class="globe-scene">
+              <div class="pine-tree pine-left"></div>
+              <div class="pine-tree pine-center">
+                <span class="tree-star">★</span>
+              </div>
+              <div class="pine-tree pine-right"></div>
+              <div class="gift-mini">🎁</div>
+            </div>
+            <div class="globe-snow-floor"></div>
+            <div class="globe-glass-shine"></div>
+          </div>
+          <div class="globe-base">
+            <span>2027</span>
+          </div>
+          <span class="globe-hint">✨ Silkələmək üçün toxun</span>
+        </button>
+
+        <h1 id="landing-title" class="hero-title">2027 Yeni İl Dilək &amp; Sürpriz Kapsulu ✨</h1>
+        <p class="hero-subtitle">
+          Yeni ilə girərkən 2027 enerjini kəşf et və sürpriz hazırlayan şəxsə kiçik hədiyyə ipucları ver!
+          Cavabların yalnız bu linki sənə göndərən şəxsə çatacaq — hansı sürprizi seçəcəyi isə yenə sirr qalacaq.
+        </p>
+
+        <!-- 2027 Live Countdown -->
+        <div class="countdown-box" aria-label="2027-yə geri sayım">
+          <p class="countdown-label" id="countdown-label">2027-yə qalan vaxt</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="time-cell">
+              <span class="time-value" id="cd-days">00</span>
+              <span class="time-unit">Gün</span>
+            </div>
+            <span class="time-sep">:</span>
+            <div class="time-cell">
+              <span class="time-value" id="cd-hours">00</span>
+              <span class="time-unit">Saat</span>
+            </div>
+            <span class="time-sep">:</span>
+            <div class="time-cell">
+              <span class="time-value" id="cd-minutes">00</span>
+              <span class="time-unit">Dəqiqə</span>
+            </div>
+            <span class="time-sep">:</span>
+            <div class="time-cell">
+              <span class="time-value" id="cd-seconds">00</span>
+              <span class="time-unit">Saniyə</span>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" id="btn-start" class="btn-primary glow-btn">
+          <span>Oyuna Başla 🎄</span>
+        </button>
+
+        <p class="transparency-foot">
+          💌 Şəffaf oyun: cavablar yalnız təsdiqlədikdən sonra göndərilir.
+        </p>
+      </div>
+    </section>
+
+    <!-- STEP 2: WARM-UP QUIZ -->
+    <section id="step-quiz" class="screen" aria-labelledby="quiz-title">
+      <div class="glass-card">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="quiz-step-label">Addım 1 / 4</span>
+            <span id="quiz-percent">25%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+          </div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-pane active" data-q="1">
+          <span class="q-eyebrow">✨ 2027 Enerjin</span>
+          <h2 id="quiz-title" class="q-title">2027 sənin üçün hansı enerji ilə gəlsin?</h2>
+          <p class="q-desc">Ürəyinə ən yaxın olan birini seç — nəticə kartın buna görə hazırlanacaq.</p>
+          <div class="options-grid" role="radiogroup" aria-label="2027 enerjisi">
+            <button type="button" class="option-card" data-group="energy" data-value="Macəra & Səyahət">
+              <span class="opt-emoji">✈️</span>
+              <span class="opt-text">Macəra &amp; Səyahət</span>
+              <span class="opt-sub">Yeni şəhərlər, yeni xatirələr</span>
+            </button>
+            <button type="button" class="option-card" data-group="energy" data-value="Hüzur & Rahatlıq">
+              <span class="opt-emoji">🕯️</span>
+              <span class="opt-text">Hüzur &amp; Rahatlıq</span>
+              <span class="opt-sub">Sakitlik, istilik və balans</span>
+            </button>
+            <button type="button" class="option-card" data-group="energy" data-value="Stil & Parıltı">
+              <span class="opt-emoji">✨</span>
+              <span class="opt-text">Stil &amp; Parıltı</span>
+              <span class="opt-sub">Zəriflik, parıltı və özgüvən</span>
+            </button>
+            <button type="button" class="option-card" data-group="energy" data-value="Uğur & Yenilik">
+              <span class="opt-emoji">🚀</span>
+              <span class="opt-text">Uğur &amp; Yenilik</span>
+              <span class="opt-sub">Böyük hədəflər və qələbələr</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-pane" data-q="2">
+          <span class="q-eyebrow">❄️ Qış Atmosferi</span>
+          <h2 class="q-title">İdeal qış axşamın necədir?</h2>
+          <p class="q-desc">Soyuq bir dekabr axşamında səni ən çox nə xoşbəxt edərdi?</p>
+          <div class="options-grid" role="radiogroup" aria-label="İdeal qış axşamı">
+            <button type="button" class="option-card" data-group="evening" data-value="İsti kofe və kitab/film">
+              <span class="opt-emoji">☕</span>
+              <span class="opt-text">İsti kofe və kitab/film</span>
+              <span class="opt-sub">Yumşaq pled və sakit axşam</span>
+            </button>
+            <button type="button" class="option-card" data-group="evening" data-value="Qarda gəzinti">
+              <span class="opt-emoji">❄️</span>
+              <span class="opt-text">Qarda gəzinti</span>
+              <span class="opt-sub">İşıqlı küçələr və qış havası</span>
+            </button>
+            <button type="button" class="option-card" data-group="evening" data-value="Oyun və musiqi">
+              <span class="opt-emoji">🎮</span>
+              <span class="opt-text">Oyun və musiqi</span>
+              <span class="opt-sub">Əyləncə, ritm və gülüş</span>
+            </button>
+            <button type="button" class="option-card" data-group="evening" data-value="Sevdiklərlə sürpriz dolu axşam">
+              <span class="opt-emoji">🎁</span>
+              <span class="opt-text">Sevdiklərlə sürpriz axşam</span>
+              <span class="opt-sub">Söhbət, şam işığı və hədiyyələr</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-pane" data-q="3">
+          <span class="q-eyebrow">🎨 Rəng Palitran</span>
+          <h2 class="q-title">Ən sevdiyin rəng tonları hansılardır?</h2>
+          <p class="q-desc">Bir neçəsini seçə bilərsən — həm stilini, həm də kartının palitrasını bəzəyəcək.</p>
+          <div class="color-chips-wrap" role="group" aria-label="Rəng tonları">
+            <button type="button" class="color-chip" data-color="Qara / Minimal" data-swatch="#1e293b">
+              <span class="swatch" style="background: linear-gradient(135deg, #111827, #475569);"></span>
+              <span>Qara / Minimal</span>
+            </button>
+            <button type="button" class="color-chip" data-color="Pastel / Bej" data-swatch="#e7d7c1">
+              <span class="swatch" style="background: linear-gradient(135deg, #f3e5d8, #d6bfa9);"></span>
+              <span>Pastel / Bej</span>
+            </button>
+            <button type="button" class="color-chip" data-color="Tünd qırmızı / Qızılı" data-swatch="#c81d3d">
+              <span class="swatch" style="background: linear-gradient(135deg, #9f1239, #f5c542);"></span>
+              <span>Tünd qırmızı / Qızılı</span>
+            </button>
+            <button type="button" class="color-chip" data-color="Mavi / Bənövşəyi" data-swatch="#6366f1">
+              <span class="swatch" style="background: linear-gradient(135deg, #2563eb, #9333ea);"></span>
+              <span>Mavi / Bənövşəyi</span>
+            </button>
+            <button type="button" class="color-chip" data-color="Açıq / Təravətli rənglər" data-swatch="#38bdf8">
+              <span class="swatch" style="background: linear-gradient(135deg, #a7f3d0, #bae6fd);"></span>
+              <span>Açıq / Təravətli rənglər</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question 4-6: Wishes & Gift Hints -->
+        <div class="question-pane" data-q="4">
+          <div class="honest-notice">
+            <span class="notice-icon">🎁</span>
+            <p>
+              <strong>Sürpriz ipucu bölməsi:</strong> Yazdığın cavablar sürpriz hazırlamaq üçün bu linki sənə göndərən şəxsə çatacaq.
+              Bir neçə fərqli ideya yaz ki, hansını seçəcəyi yenə sirr qalsın!
+            </p>
+          </div>
+
+          <form id="wish-form" class="wish-form" novalidate>
+            <div class="field-group">
+              <label for="input-name" class="field-label">Adın <span class="opt-tag">(istəyə bağlı)</span></label>
+              <input type="text" id="input-name" class="text-input" placeholder="Məs: Aysel" maxlength="60" autocomplete="given-name" />
+            </div>
+
+            <div class="field-group">
+              <label for="input-magic-box" class="field-label">
+                1. Yeni İl gecəsi qapının ağzında səni gözləyən sehrli bir hədiyyə qutusu olsaydı, içindən nə çıxsa ən çox sevinərdin?
+              </label>
+              <textarea id="input-magic-box" class="text-area" rows="3" placeholder="Ürəyindən keçən bir neçə fərqli ideyanı yaza bilərsən..." maxlength="500"></textarea>
+              <div class="inspiration-tags" aria-label="İlham etiketləri">
+                <button type="button" class="tag-pill" data-tag="Ətir">🌸 Ətir</button>
+                <button type="button" class="tag-pill" data-tag="Saat / Aksesuar">⌚ Saat / Aksesuar</button>
+                <button type="button" class="tag-pill" data-tag="Texnologiya">🎧 Texnologiya</button>
+                <button type="button" class="tag-pill" data-tag="Geyim / Ayaqqabı">🧥 Geyim / Ayaqqabı</button>
+                <button type="button" class="tag-pill" data-tag="Kosmetika / Baxım">💄 Kosmetika / Baxım</button>
+                <button type="button" class="tag-pill" data-tag="Kitab / Hobbi">📚 Kitab / Hobbi</button>
+                <button type="button" class="tag-pill" data-tag="Tam Sürpriz">🎁 Sürpriz</button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="input-specific" class="field-label">
+                2. Özünə almağa heyfin gələn və ya «kaş kimsə bunu mənə hədiyyə edəydi» dediyin konkret şeylər varmı?
+              </label>
+              <p class="field-hint">İstəsən 2-3 fərqli variant, sevdiyin brend, rəng və ya ölçü də qeyd edə bilərsən 😉</p>
+              <textarea id="input-specific" class="text-area" rows="3" placeholder="Məs: sevdiyin ətir notu, rəng, ölçü və ya arzuladığın konkret əşyalar..." maxlength="500"></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="input-big-wish" class="field-label">
+                3. 2027-də mütləq reallaşmasını istədiyin 1 böyük arzun nədir? ✨
+              </label>
+              <textarea id="input-big-wish" class="text-area" rows="2" placeholder="Yeni ildə səni ən çox sevindirəcək arzun..." maxlength="400"></textarea>
+            </div>
+
+            <p id="form-error" class="form-error" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <!-- Step Navigation -->
+        <p id="quiz-error" class="form-error" role="alert" hidden style="margin-top: 14px;"></p>
+        <div class="nav-actions">
+          <button type="button" id="btn-prev" class="btn-secondary">← Geri</button>
+          <button type="button" id="btn-next" class="btn-primary">Növbəti →</button>
+          <button type="button" id="btn-submit" class="btn-primary glow-btn" hidden>
+            <span>Diləyimi 2027-yə Kilidlə ✨</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: SEALING ANIMATION OVERLAY -->
+    <section id="step-sealing" class="screen" aria-live="polite">
+      <div class="glass-card sealing-card">
+        <div class="envelope-stage">
+          <div class="flying-letter">💌</div>
+          <div class="seal-ring"></div>
+          <div class="seal-orb">✨</div>
+        </div>
+        <h2 class="sealing-title">Diləyin 2027 Kapsuluna Kilidlənir...</h2>
+        <p class="sealing-sub">Sənin üçün xüsusi 2027 Şans və Enerji Kartı hazırlanır 🎄</p>
+      </div>
+    </section>
+
+    <!-- STEP 4: RESULT & ENERGY CARD -->
+    <section id="step-result" class="screen" aria-labelledby="result-title">
+      <!-- Delivery Status Banner -->
+      <div id="delivery-banner" class="delivery-banner" role="status"></div>
+
+      <!-- Shareable 2027 Energy Card (Does NOT show private gift hints) -->
+      <div class="energy-card" id="energy-card">
+        <div class="energy-card-inner">
+          <div class="card-top-row">
+            <span class="card-year-pill">✦ 2027 KAPSULU ✦</span>
+            <span class="card-symbol" id="card-symbol">✨</span>
+          </div>
+
+          <h2 id="result-title" class="card-main-title">2027 Şans &amp; Enerji Kartın</h2>
+          <p class="card-energy-badge" id="card-energy-name">Stil &amp; Parıltı</p>
+
+          <blockquote class="card-motto" id="card-motto">
+            «Parıltınla hər məkanı işıqlandıracağın, gözəl sürprizlərlə dolu bir il səni gözləyir.»
+          </blockquote>
+
+          <div class="card-stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Uğurlu Ayın</span>
+              <strong class="stat-value" id="card-month">May</strong>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">Gizli Simvolun</span>
+              <strong class="stat-value" id="card-secret-symbol">Qızıl Ulduz</strong>
+            </div>
+            <div class="stat-box stat-wide">
+              <span class="stat-label">Qış Atmosferin</span>
+              <strong class="stat-value" id="card-evening">İsti kofe və kitab/film</strong>
+            </div>
+          </div>
+
+          <div class="card-palette-row">
+            <span class="palette-label">2027 Rəng Tonların:</span>
+            <div class="palette-dots" id="card-palette-dots"></div>
+          </div>
+
+          <p class="card-footer-note">🔒 Hədiyyə ipucların bu kartda gizlidir — rahat ekran görüntüsü alıb paylaşa bilərsən!</p>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="glass-card actions-card">
+        <div class="result-btn-stack">
+          <button type="button" id="btn-download-card" class="btn-primary glow-btn">
+            📸 Enerji Kartını Şəkil Kimi Yüklə
+          </button>
+
+          <div id="direct-share-box" class="direct-share-box">
+            <p class="share-helper" id="share-helper-text">
+              İstəsən cavablarını birbaşa WhatsApp-la da sürpriz hazırlayana göndərə bilərsən:
+            </p>
+            <div class="share-btn-row">
+              <button type="button" id="btn-whatsapp" class="btn-whatsapp">💬 WhatsApp-la Göndər</button>
+              <button type="button" id="btn-copy-summary" class="btn-secondary">📋 Mətni Kopyala</button>
+            </div>
+          </div>
+
+          <button type="button" id="btn-restart" class="btn-ghost">↺ Yenidən Doldur</button>
+        </div>
+      </div>
+
+      <!-- Festive Inspiration Quotes (Clearly labelled as New Year wishes inspiration) -->
+      <div class="glass-card wishes-card">
+        <div class="wishes-head">
+          <h3>✨ 2027 Yeni İl İlham Diləkləri</h3>
+          <p>Yeni il üçün ən gözəl ümumi arzular</p>
+        </div>
+        <div class="wishes-marquee" id="wishes-wall"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>✨ 2027 Yeni İl Dilək &amp; Sürpriz Kapsulu • Sevgi ilə hazırlanıb</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
